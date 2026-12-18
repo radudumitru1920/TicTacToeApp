@@ -1,4 +1,5 @@
 import pygame
+import time
 from board import Board
 from rules import check_draw, check_winner, make_move
 
@@ -53,11 +54,9 @@ def main():
                 make_move(board, row, col, current_player)
                 
                 winner = check_winner(board)
-                if winner:
-                    pygame.display.flip()
+                if winner:           
                     game_over = True
-                    
-                
+
                 is_draw = check_draw(board)
                 if is_draw == True and winner == None:
                     board.display_console()
@@ -70,10 +69,15 @@ def main():
                     elif current_player == 'o':
                         current_player = 'x'
 
+            if game_over == True and event.type == pygame.KEYDOWN and event.key == pygame.K_RETURN:
+                board.reset_board()
+                game_over = False
+                current_player = 'x'
+
         screen.fill(BG_COLOR)                
         draw_grid(screen)
         draw_marks(screen, board)
-        pygame.display.flip()
+        pygame.display.flip()                    
 
     clock.tick(30)
 

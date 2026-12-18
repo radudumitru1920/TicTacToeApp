@@ -24,6 +24,10 @@ class Board:
                     return False
         return True
         
+    def reset_board(self):
+        for row in range(3):
+            for col in range(3):
+                self.grid[row][col] = ' '
 
     def display_console(self):
         for i in range(3):
